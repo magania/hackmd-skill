@@ -1,0 +1,29 @@
+{
+  "skill_name": "hackmd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Necesito ver mis notas de HackMD. ¿Puedes listarlas?",
+      "expected_output": "Claude usa el script para llamar list_notes y presenta los resultados en una tabla legible con títulos, fechas y URLs. Si no hay token, pide al usuario que lo pegue con instrucciones claras de cómo obtenerlo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Crea una nota en HackMD con el resumen de nuestro sprint de esta semana. El título debe ser 'Sprint Review - Semana 10' y el contenido debe incluir: Tareas completadas: API de pagos, Bugs resueltos: 3, Próximos pasos: integración con Stripe.",
+      "expected_output": "Claude crea la nota usando create_note con el título y contenido formateados en Markdown, permisos owner por default, y retorna la URL de la nota recién creada.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "¿Qué dice mi nota de HackMD sobre la arquitectura del sistema? Busca en mis notas algo relacionado con arquitectura o backend.",
+      "expected_output": "Claude llama list_notes, filtra los resultados buscando 'arquitectura' o 'backend' en títulos/tags, presenta los matches encontrados, y si hay un match claro ofrece obtener el contenido completo.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Tengo esta nota de HackMD: https://hackmd.io/AbCdEfGhIj123 - actualiza su contenido para agregar una sección de 'Lecciones Aprendidas' al final.",
+      "expected_output": "Claude extrae el ID de la URL (AbCdEfGhIj123), llama get_note para obtener el contenido actual, luego llama update_note con el contenido original más la nueva sección appended, y confirma el éxito con la URL.",
+      "files": []
+    }
+  ]
+}
